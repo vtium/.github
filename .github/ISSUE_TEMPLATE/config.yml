@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Ask a question
+    url: https://github.com/vtium/vtium/discussions/categories/q-a
+    about: Get help using VTium and its companion projects.
+  - name: Show your setup
+    url: https://github.com/vtium/vtium/discussions/categories/show-and-tell
+    about: Share a photo, a project or a tip with other users.
+  - name: Report a vulnerability privately
+    url: https://github.com/vtium/vtium/security/advisories/new
+    about: Share sensitive details with the VTium maintainers in private.
