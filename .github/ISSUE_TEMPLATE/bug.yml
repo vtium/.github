@@ -1,0 +1,19 @@
+name: Report a problem
+description: Tell us what went wrong, even if you only saw it once.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For security concerns, use the repository's Security tab or [VTium's private reporting channel](https://github.com/vtium/vtium/security/advisories/new).
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: What were you trying to do and what did you expect to see?
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Anything that would help us reproduce it?
+      description: A version, a short example or a screenshot helps. Remove private details before sharing.

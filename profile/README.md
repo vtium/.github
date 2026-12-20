@@ -1,21 +1,30 @@
-# vtium
+# VTium
 
-**vtium is a terminal that runs on the Linux console.**
+**A terminal for the Linux console.** Log in on a virtual terminal and use your editor, terminal multiplexer and shell with true color, mouse support and inline images. You can mix writing systems and choose your own fonts.
 
-It takes the place of the login prompt on a Linux virtual terminal, the text screen you reach with Ctrl+Alt and a function key, and turns it into a full terminal: 24-bit color, color emoji, pictures, mouse reporting, right-to-left text, and text in every script your fonts cover. It draws through KMS/DRM, on the CPU or the GPU, with no display server.
+[Try it in your browser](https://vtium.github.io/vtium-demo/) · [Read the guides](https://vtium.github.io/vtium/) · [Download a VM](https://github.com/vtium/vtium-demo/releases) · [Get the source](https://github.com/vtium/vtium)
 
-- **Read about it:** [vtium.github.io/vtium](https://vtium.github.io/vtium/), the documentation.
-- **Try it in your browser:** [vtium.github.io/vtium-demo](https://vtium.github.io/vtium-demo/) boots a small Linux system that starts vtium, inside the browser tab. Nothing is installed.
-- **Get the code:** [vtium/vtium](https://github.com/vtium/vtium) holds vtium, its configuration tool vtium-config, its tests and its decision records.
+[![A VTium console showing a color directory listing, a Git graph, inline images and text in several writing systems](https://raw.githubusercontent.com/vtium/vtium/main/docs/showcase/hero.png)](https://vtium.github.io/vtium/showcase/)
 
-## The other repositories
+## Start with a console
 
-| Repository | What it does |
+In the [browser demo](https://vtium.github.io/vtium-demo/), log in as `demo` with no password. Run `vtium-demo-help` for things to try. To change the font, open `vtium-config tui` and press Alt+L for Looks.
+
+VTium is in alpha. On your own machine, [try it on one virtual terminal](https://vtium.github.io/vtium/tutorial-try-vtium/) first. On Arch Linux, the packages enable VTium on every free virtual terminal by default.
+
+## Talk to us
+
+- [Ask a question](https://github.com/vtium/vtium/discussions/categories/q-a) or [share what you've built](https://github.com/vtium/vtium/discussions/categories/show-and-tell). We'd love to see your setup.
+- [Report a terminal problem](https://github.com/vtium/vtium/issues/new/choose) or [suggest an idea](https://github.com/vtium/vtium/discussions/categories/ideas). For problems with right-to-left text, use the same terminal issue tracker.
+- [Report a security issue privately](https://github.com/vtium/vtium/security/advisories/new).
+
+## Find a repository
+
+| Project | What you'll find |
 |---|---|
-| [vtium-demo](https://github.com/vtium/vtium-demo) | Builds the demo image from vtium's releases and publishes the page that runs it in a browser on [unkernel](https://github.com/pithings/unkernel). |
-| [vtium-arch](https://github.com/vtium/vtium-arch) | Packages vtium for Arch Linux, as published in the AUR. |
-| [vtium-debian](https://github.com/vtium/vtium-debian) | Packages vtium as .deb files for Debian 13 and later. |
-| [bad-apple-vtium](https://github.com/vtium/bad-apple-vtium) | Plays Bad Apple!! in the terminal through ASCII, Braille, sixel, emoji and kitty graphics, to show what a terminal can draw. |
-| [unicode-bidi](https://github.com/vtium/unicode-bidi) | vtium's fork of servo's unicode-bidi, which lays out right-to-left text for vtium. |
-
-vtium is alpha software. Issues and pull requests go to the repository they concern.
+| [vtium](https://github.com/vtium/vtium) | The terminal, the configuration editor and the [contribution guide](https://github.com/vtium/vtium/blob/main/CONTRIBUTING.md) |
+| [vtium-demo](https://github.com/vtium/vtium-demo) | The browser demo and virtual machines for QEMU, VirtualBox and VMware |
+| [vtium-arch](https://github.com/vtium/vtium-arch) | Arch Linux build recipes, including the [AUR packages](https://aur.archlinux.org/packages?K=vtium) |
+| [vtium-debian](https://github.com/vtium/vtium-debian) | Work in progress on packages for Debian 13 and later |
+| [bad-apple-vtium](https://github.com/vtium/bad-apple-vtium) | A comparison of terminal graphics, from Braille to sixel and kitty graphics |
+| [unicode-bidi](https://github.com/vtium/unicode-bidi) | VTium's fork of the Rust library for bidirectional text |
