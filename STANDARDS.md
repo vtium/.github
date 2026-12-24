@@ -21,6 +21,8 @@ An administrator can pass the last two. vtium has one developer, and a rule that
 
 A fork, such as `unicode-bidi`, keeps the history of the project it came from. The rules on signing and pull requests leave it out.
 
+`vtium-arch` and `vtium-debian` are without the rule on signing and pull requests for now. A workflow in each opens a pull request for a new vtium release and lets it merge by itself, and it does not sign its commits. They get the rule once it does. Until then `standards/check` goes on naming them.
+
 ## Settings
 
 - GitHub scans each push for secrets and refuses one it recognizes.
