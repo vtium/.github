@@ -1,0 +1,81 @@
+#!/usr/bin/env bash
+# Compares the repositories of the vtium organization with STANDARDS.md.
+#
+#   standards/check [REPOSITORY...]            say what differs, change nothing
+#   standards/check --apply REPOSITORY...      set what differs, where it can
+#
+# Without a name it reads every repository that is not archived. --apply
+# needs names, so that no run changes a repository nobody meant. Exit
+# status: 0 when all meet the standard, 1 when something differs, and 2 for
+# a usage error or a repository it cannot read.
+set -uo pipefail
+
+org=vtium
+apply=
+[ "${1-}" = --apply ] && { apply=1; shift; }
+case "${1-}" in -*) sed -n '4,5s/^# *//p' "$0" >&2; exit 2 ;; esac
+if [ $# -eq 0 ]; then
+	[ -z "$apply" ] || { echo "check: --apply needs the names of repositories" >&2; exit 2; }
+	mapfile -t repos < <(gh api --paginate "orgs/$org/repos?per_page=100" -q '.[] | select(.archived | not) | .name' | sort)
+	[ "${#repos[@]}" -gt 0 ] || { echo "check: cannot list the repositories of $org" >&2; exit 2; }
+else
+	repos=("$@")
+fi
+
+# A rule with no way round it: the default branch stays and keeps its history.
+keep='{"name":"Protect the default branch","target":"branch","enforcement":"active",
+ "conditions":{"ref_name":{"include":["~DEFAULT_BRANCH"],"exclude":[]}},"bypass_actors":[],
+ "rules":[{"type":"deletion"},{"type":"non_fast_forward"}]}'
+# The way changes land. An administrator (role 5) can pass it.
+land='{"name":"Signed commits through a pull request","target":"branch","enforcement":"active",
+ "conditions":{"ref_name":{"include":["~DEFAULT_BRANCH"],"exclude":[]}},
+ "bypass_actors":[{"actor_id":5,"actor_type":"RepositoryRole","bypass_mode":"always"}],
+ "rules":[{"type":"required_signatures"},{"type":"pull_request","parameters":{"required_approving_review_count":0,
+ "dismiss_stale_reviews_on_push":false,"require_code_owner_review":false,"require_last_push_approval":false,
+ "required_review_thread_resolution":true}}]}'
+
+status=0
+has() { grep -qx "$1" <<<"$rules"; }
+differs() { echo "$repo: $1"; [ "$status" -eq 2 ] || status=1; }
+
+# fix WHAT COMMAND...: names a difference, and with --apply sets it right.
+fix() {
+	local what=$1
+	shift
+	if [ -z "$apply" ]; then
+		differs "$what"
+	elif "$@" >/dev/null; then
+		echo "$repo: $what: set"
+	else
+		differs "$what: could not be set"
+	fi
+}
+
+for repo in "${repos[@]}"; do
+	if ! about=$(gh api "repos/$org/$repo" 2>/dev/null); then
+		echo "$repo: cannot be read" >&2
+		status=2
+		continue
+	fi
+	branch=$(jq -r .default_branch <<<"$about")
+	rules=$(gh api "repos/$org/$repo/rules/branches/$branch" -q '.[].type')
+	files=$(gh api "repos/$org/$repo/git/trees/$branch?recursive=1" -q '.tree[].path')
+
+	if ! has deletion || ! has non_fast_forward; then
+		fix "$branch can be deleted or rewritten" gh api "repos/$org/$repo/rulesets" --input - <<<"$keep"
+	fi
+	# A fork keeps the history of the project it came from, which signs as
+	# it likes.
+	if [ "$(jq -r .fork <<<"$about")" = false ] && { ! has required_signatures || ! has pull_request; }; then
+		fix "no rule asks for signed commits through a pull request" \
+			gh api "repos/$org/$repo/rulesets" --input - <<<"$land"
+	fi
+	jq -e '.security_and_analysis | .secret_scanning.status == "enabled" and .secret_scanning_push_protection.status == "enabled"' \
+		<<<"$about" >/dev/null ||
+		fix "GitHub does not scan pushes for secrets" gh api -X PATCH "repos/$org/$repo" --input - <<<'{"security_and_analysis":{"secret_scanning":{"status":"enabled"},"secret_scanning_push_protection":{"status":"enabled"}}}'
+	[ "$(jq -r '.description // ""' <<<"$about")" ] || differs "has no description"
+	grep -qxE 'README(\.md)?' <<<"$files" || differs "has no README"
+	grep -qE '^(LICENSE|COPYING)' <<<"$files" || differs "has no license file"
+done
+[ "$status" -ne 0 ] || echo "check: ${#repos[@]} repositories meet the standard"
+exit "$status"

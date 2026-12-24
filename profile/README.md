@@ -17,6 +17,7 @@ VTium is in alpha. On your own machine, [try it on one virtual terminal](https:/
 | Repository | What it does |
 |---|---|
 | [vtium](https://github.com/vtium/vtium) | Contains the Linux console terminal, configuration editor, Rust engine, user guides and [contribution guide](https://github.com/vtium/vtium/blob/main/CONTRIBUTING.md). |
+| [vtium-tools](https://github.com/vtium/vtium-tools) | Holds small programs for any terminal, run as `vt`. The first, `vt edit`, reads markdown with large headings and pictures. It is new and has no release yet. |
 | [vtium-demo](https://github.com/vtium/vtium-demo) | Builds the browser demo and downloadable virtual machines for QEMU, VirtualBox and VMware. |
 | [vtium-qt](https://github.com/vtium/vtium-qt) | Opens a shell in a Qt 6 window. This experimental desktop terminal shows how to embed the Rust engine. |
 | [unicode-bidi](https://github.com/vtium/unicode-bidi) | VTium’s fork of the Rust library that orders mixed left-to-right and right-to-left text for display. |
