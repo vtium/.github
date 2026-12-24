@@ -48,3 +48,6 @@ A choice that is hard to undo, or that someone will ask about later, gets a deci
 |---|---|
 | `vtium` | 1000 to 1599 |
 | `vtium-tools` | 2000 to 2199 |
+| `vtium-config` | 2200 to 2399 |
+| `vtium-fonts` | 2400 to 2499 |
+| `libvtium` | 2500 to 2699 |
